@@ -1,16 +1,53 @@
+@let prod = product();
+@let discountedPrice = (prod.price * (1 - prod.discount)) | currency;
 <div class="details">
-  <img [src]="getImageUrl(product())" [alt]="product().name" />
+  <img [src]="getImageUrl(prod)" [alt]="prod.name" />
   <div>
-    <h2>{{ product().name }}</h2>
-    <p>{{ product().description }}</p>
-    <p>Part Type: {{ product().category }}</p>
-    <p>Available Inventory: {{ availableInventory() }}</p>
+    <h2>{{ prod.name }}</h2>
+    <p>{{ prod.description }}</p>
+    <p>
+      Part Type:
+      @switch (prod.category) {
+        @case('heads'){ 
+          Head 
+        } 
+        @case('torsos') { 
+          Torso 
+        }
+        @case('arms') { 
+          Arms 
+        }
+        @case('bases') { 
+          Base 
+        }
+        @default {
+          {{ prod.category }}
+        }
+      }
+    </p>
+    @if(prod.productNotes; as notes) {
+      <p>Product Notes: {{ notes }}</p>
+    }
+    <p>
+      Available Inventory: {{ availableInventory() }}
+      @if (availableInventory() === 1) {
+        <span class="pill orange">Only one left!</span>
+      } @else if (availableInventory() < 1) 
+      {
+        <span class="pill red">Out of stock!</span>
+      } @else if (availableInventory() < 5) 
+      {
+        <span class="pill yellow">Few left</span>
+      } @else {
+        <span class="pill green">In stock</span>
+      }
+    </p>
   </div>
 </div>
 <div class="price">
-  <p [ngClass]="getPriceClasses()">{{ product().price | currency }}</p>
-  @if (product().discount > 0) {
-  <p>{{ product().price * (1 - product().discount) | currency }}</p>
+  <p [ngClass]="getPriceClasses()">{{ prod.price | currency }}</p>
+  @if (prod.discount > 0) {
+  <p>{{ discountedPrice }}</p>
   }
   <button class="cta" (click)="addToCart()">Buy</button>
 </div>
