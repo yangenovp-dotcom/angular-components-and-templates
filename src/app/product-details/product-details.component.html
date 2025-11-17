@@ -6,42 +6,22 @@
     <h2>{{ prod.name }}</h2>
     <p>{{ prod.description }}</p>
     <p>
-      Part Type:
-      @switch (prod.category) {
-        @case('heads'){ 
-          Head 
-        } 
-        @case('torsos') { 
-          Torso 
-        }
-        @case('arms') { 
-          Arms 
-        }
-        @case('bases') { 
-          Base 
-        }
-        @default {
-          {{ prod.category }}
-        }
-      }
+      Part Type: {{ prod.category | categoryToPartType: true }}
     </p>
     @if(prod.productNotes; as notes) {
       <p>Product Notes: {{ notes }}</p>
     }
     <p>
-      Available Inventory: {{ availableInventory() }}
-      @if (availableInventory() === 1) {
-        <span class="pill orange">Only one left!</span>
-      } @else if (availableInventory() < 1) 
-      {
-        <span class="pill red">Out of stock!</span>
-      } @else if (availableInventory() < 5) 
-      {
-        <span class="pill yellow">Few left</span>
-      } @else {
-        <span class="pill green">In stock</span>
-      }
-    </p>
+      Available Inventory:
+      <span
+        class="pill"
+        [class.red]="availableInventory() === 0"
+        [class.orange]="availableInventory() == 1"
+        [class.green]="availableInventory() > 4"
+        [class.yellow]="availableInventory() > 1 && availableInventory() <= 4">
+        {{ availableInventory() | i18nPlural: inventoryMap }}
+      </span>
+    </p> 
   </div>
 </div>
 <div class="price">
