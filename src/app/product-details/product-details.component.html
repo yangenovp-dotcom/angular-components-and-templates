@@ -12,7 +12,7 @@
       <p>Product Notes: {{ notes }}</p>
     }
     <p>
-      Available Inventory:
+      Available Inventory: {{ availableInventory() }}
       <span
         class="pill"
         [class.red]="availableInventory() === 0"
@@ -21,13 +21,22 @@
         [class.yellow]="availableInventory() > 1 && availableInventory() <= 4">
         {{ availableInventory() | i18nPlural: inventoryMap }}
       </span>
-    </p> 
-  </div>
+    </p>
+    <div>Favourite Rating: {{ favourite() }}</div>
+    <bot-slider [(sliderValue)]="favourite" (sliderValueChange)="handleSliderValueChange($event)"/>
+  </div> 
 </div>
 <div class="price">
   <p [ngClass]="getPriceClasses()">{{ prod.price | currency }}</p>
   @if (prod.discount > 0) {
   <p>{{ discountedPrice }}</p>
   }
-  <button class="cta" (click)="addToCart()">Buy</button>
+  @if (mode() === 'cart') {
+    <p><strong>Quantity: {{ quantity() }}</strong></p>
+  }
+  @if (mode() === 'shop') {
+    <button class="cta" (click)="add()">Buy</button>
+  } @else {
+    <button class="cta" (click)="remove()">Remove</button>
+  }
 </div>

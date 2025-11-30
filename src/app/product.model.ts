@@ -8,3 +8,8 @@ export interface IProduct {
   price: number;
   discount: number;
 }
+
+export interface ICartItem {
+  product: IProduct;
+  quantity: number;
+}
